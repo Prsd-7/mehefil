@@ -1,0 +1,146 @@
+/* ============ assets/css/style.css ============ */
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  --bs-primary: #e85d4a;
+  --bs-primary-rgb: 232, 93, 74;
+  --bs-link-color: #e85d4a;
+  --bs-link-hover-color: #c94a38;
+  --bs-link-color-rgb: 232, 93, 74;
+  --bs-link-hover-color-rgb: 201, 74, 56;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  font-family:
+    "Open Sans",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+
+footer {
+  margin-top: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.display-1,
+.display-2,
+.display-3,
+.display-4,
+.display-5,
+.display-6 {
+  font-family: "Abril Fatface", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-bg: #c94a38;
+  --bs-btn-hover-border-color: #c94a38;
+  --bs-btn-active-bg: #b94132;
+  --bs-btn-active-border-color: #b94132;
+  --bs-btn-disabled-bg: var(--bs-primary);
+  --bs-btn-disabled-border-color: var(--bs-primary);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-bg: var(--bs-primary);
+  --bs-btn-hover-border-color: var(--bs-primary);
+  --bs-btn-active-bg: var(--bs-primary);
+  --bs-btn-active-border-color: var(--bs-primary);
+}
+
+/* Prevent navbar auth flash and desktop mx-auto centering shift */
+#navAuth:not(.auth-ready) {
+  visibility: hidden;
+}
+
+@media (min-width: 992px) {
+  #navAuth {
+    min-width: 175px;
+    justify-content: flex-end;
+  }
+}
+
+.mf-hero {
+  display: flex;
+  align-items: center;
+  min-height: 70vh;
+  min-height: 70svh;
+}
+
+@media (min-width: 768px) {
+  .mf-hero {
+    min-height: 85vh;
+    min-height: 85svh;
+  }
+}
+
+.mf-hero-sm {
+  display: flex;
+  align-items: center;
+  min-height: 40vh;
+  min-height: 40svh;
+}
+
+@media (min-width: 768px) {
+  .mf-hero-sm {
+    min-height: 50vh;
+    min-height: 50svh;
+  }
+}
+
+.ratio {
+  background-color: var(--bs-tertiary-bg);
+}
+
+.ratio-3x4 {
+  --bs-aspect-ratio: calc(4 / 3 * 100%);
+}
+
+#ticketList {
+  min-height: 14rem;
+}
+
+.form-note {
+  min-height: 1.25rem;
+}
+
+.invalid-feedback {
+  display: none;
+  font-size: 0.875em;
+  margin-top: 0.25rem;
+}
+
+.is-invalid ~ .invalid-feedback,
+.is-invalid + .invalid-feedback {
+  display: block;
+}
+
+.nav-pills {
+  --bs-nav-pills-link-active-color: #fff;
+  --bs-nav-pills-link-active-bg: var(--bs-primary);
+}
+
+.nav-pills .nav-link:focus-visible {
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}

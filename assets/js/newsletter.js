@@ -31,7 +31,7 @@
     if (!validEmail(email)) { setAlert(a, 'warning', 'Please enter a valid email address.'); em.focus(); return; }
     const msgs = readList(MSG_KEY); msgs.push({ name, email, message: msg, submittedAt: new Date().toISOString() });
     if (!saveList(MSG_KEY, msgs)) return setAlert(a, 'danger', 'Could not save your message. Enable browser storage.');
-    setAlert(a, 'success', `Thank you, ${name}. Your message was saved in this browser (demo only; it was not sent).`);
+    setAlert(a, 'success', `Thank you, ${name}. Your message was saved in this browser (demo only).`);
     cf.reset();
   });
 })();

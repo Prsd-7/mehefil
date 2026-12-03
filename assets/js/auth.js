@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const USERS_KEY = 'mehefil_users', SESSION_KEY = 'mehefil_session', TICKETS_KEY = 'mehefil_tickets',
-        currentPage = location.pathname.split('/').pop() || 'index.html';
+    currentPage = location.pathname.split('/').pop() || 'index.html';
 
   const readJSON = (k, f) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch { return f; } };
   const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
@@ -16,7 +16,7 @@
     return u ? { name: u.name, email: u.email } : null;
   };
   const setSession = (u) => { const r = writeJSON(SESSION_KEY, { name: u.name, email: u.email }); if (r) updateNavAuth(); return r; };
-  const clearSession = () => { try { localStorage.removeItem(SESSION_KEY); } catch {} updateNavAuth(); };
+  const clearSession = () => { try { localStorage.removeItem(SESSION_KEY); } catch { } updateNavAuth(); };
   const safeRedirect = () => { const r = new URLSearchParams(location.search).get('redirect'); return ['tickets.html', 'my-tickets.html'].includes(r) ? r : 'index.html'; };
   const preserveRedirectLinks = () => {
     const r = new URLSearchParams(location.search).get('redirect');
@@ -62,7 +62,7 @@
     const f = document.getElementById('registerForm');
     if (!f) return;
     const n = document.getElementById('regName'), e = document.getElementById('regEmail'),
-          p = document.getElementById('regPassword'), c = document.getElementById('regConfirm'), a = document.getElementById('regAgree');
+      p = document.getElementById('regPassword'), c = document.getElementById('regConfirm'), a = document.getElementById('regAgree');
     if (![n, e, p, c, a].every(Boolean)) return console.error('Mehefil: registration form is missing a required field.');
     f.querySelectorAll('input').forEach(i => i.addEventListener(i.type === 'checkbox' ? 'change' : 'input', () => clearError(i)));
     f.addEventListener('submit', ev => {
